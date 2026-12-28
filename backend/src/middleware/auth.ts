@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import jwt from "jsonwebtoken";
+import jwt, { type SignOptions } from "jsonwebtoken";
 import { config } from "../config/index.js";
 
 export interface AuthPayload {
@@ -38,6 +38,6 @@ export function authenticate(
 
 export function generateToken(payload: AuthPayload): string {
   return jwt.sign(payload, config.JWT_SECRET, {
-    expiresIn: config.JWT_EXPIRES_IN,
+    expiresIn: config.JWT_EXPIRES_IN as SignOptions["expiresIn"],
   });
 }
